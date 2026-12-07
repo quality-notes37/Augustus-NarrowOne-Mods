@@ -1,0 +1,78 @@
+// ==UserScript==
+// @name         f.walk
+// @namespace    http://tampermonkey.net/
+// @version      1.0
+// @description  Modify flag walk speed using a slider
+// @author       augustus
+// @match        https://narrow.one/*
+// @grant        none
+// @run-at       document-idle
+// ==/UserScript==
+
+(() => {
+    'use strict';
+    let flagWalkSpeed = 115;
+
+    Object.defineProperty(Object.prototype, 'flagWalkSpeed', {
+        get() {
+            return this._flagWalkSpeed ?? flagWalkSpeed;
+        },
+        set(_) {
+            this._flagWalkSpeed = flagWalkSpeed;
+            console.log(`🏁 Flag Walk Speed set to ${flagWalkSpeed}`);
+        },
+        configurable: true
+    });
+
+    function createFlagPanel() {
+        const panel = document.createElement('div');
+        panel.id = 'flagPanel';
+        panel.style.position = 'fixed';
+        panel.style.top = '60px';
+        panel.style.right = '20px';
+        panel.style.background = '#222';
+        panel.style.color = 'white';
+        panel.style.padding = '15px';
+        panel.style.borderRadius = '8px';
+        panel.style.fontFamily = 'monospace';
+        panel.style.zIndex = '99999';
+
+        const label = document.createElement('label');
+        label.innerText = `🏁 Flag Speed: ${flagWalkSpeed}`;
+        label.style.display = 'block';
+
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = '60';
+        slider.max = '130';
+        slider.value = flagWalkSpeed;
+        slider.step = '1';
+        slider.style.width = '100%';
+        slider.oninput = () => {
+            flagWalkSpeed = parseFloat(slider.value);
+            label.innerText = `🏁 Flag Speed: ${slider.value}`;
+        };
+
+        const button = document.createElement('button');
+        button.innerText = 'Apply Flag Speed';
+        button.style.marginTop = '10px';
+        button.onclick = () => {
+            alert(`✅ Flag walk speed override applied: ${flagWalkSpeed}`);
+        };
+
+        panel.appendChild(label);
+        panel.appendChild(slider);
+        panel.appendChild(button);
+        document.body.appendChild(panel);
+    }
+
+    window.addEventListener('load', () => {
+        createFlagPanel();
+        document.addEventListener('keydown', e => {
+            if (e.key.toLowerCase() === 'h') {
+                const panel = document.getElementById('flagPanel');
+                if (panel) panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+            }
+        });
+    });
+})();
