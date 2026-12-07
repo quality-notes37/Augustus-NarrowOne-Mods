@@ -1,0 +1,160 @@
+// ==UserScript==
+// @name         Narrow.One Cyberpunk Crosshair Advanced
+// @namespace    http://tampermonkey.net/
+// @version      1.3
+// @description  Smooth focus + recoil cyberpunk crosshair
+// @match        https://narrow.one/*
+// @grant        none
+// @run-at       document-idle
+// ==/UserScript==
+
+(function(){
+"use strict";
+
+let baseSize = 120;
+let focusScale = 0.55;
+let currentScale = 1;
+let recoil = 0;
+let focused = false;
+
+/* CROSSHAIR */
+
+const crosshair=document.createElement("div");
+
+crosshair.style.position="fixed";
+crosshair.style.left="50%";
+crosshair.style.top="50%";
+crosshair.style.pointerEvents="none";
+crosshair.style.zIndex="999999";
+
+document.body.appendChild(crosshair);
+
+function draw(){
+
+let targetScale = focused ? focusScale : 1;
+
+currentScale += (targetScale-currentScale)*0.15;
+
+recoil *= 0.85;
+
+let size = baseSize*currentScale + recoil;
+
+crosshair.style.width=size+"px";
+crosshair.style.height=size+"px";
+crosshair.style.marginLeft=-(size/2)+"px";
+crosshair.style.marginTop=-(size/2)+"px";
+
+crosshair.innerHTML="";
+
+function arm(angle,color){
+
+const line=document.createElement("div");
+
+line.style.position="absolute";
+line.style.left="50%";
+line.style.top="50%";
+line.style.width=size/2+"px";
+line.style.height="2px";
+line.style.background=color;
+
+line.style.transform=`translate(-50%,-50%) rotate(${angle}deg)`;
+
+line.style.boxShadow=`0 0 12px ${color}`;
+
+crosshair.appendChild(line);
+
+const tri=document.createElement("div");
+
+tri.style.position="absolute";
+tri.style.left="50%";
+tri.style.top="50%";
+
+tri.style.width="0";
+tri.style.height="0";
+
+tri.style.borderLeft=size/12+"px solid transparent";
+tri.style.borderRight=size/12+"px solid transparent";
+tri.style.borderBottom=size/6+"px solid "+color;
+
+tri.style.transform=
+`translate(-50%,-50%)
+rotate(${angle}deg)
+translateY(-${size/2}px)`;
+
+tri.style.filter=`drop-shadow(0 0 10px ${color})`;
+
+crosshair.appendChild(tri);
+
+}
+
+arm(0,"#00ffff");
+arm(90,"#ff00ff");
+arm(180,"#00ffff");
+arm(270,"#ff00ff");
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+/* FOCUS (LEFT CLICK HOLD) */
+
+window.addEventListener("mousedown",e=>{
+if(e.button===0){
+focused=true;
+recoil += 25;
+}
+});
+
+window.addEventListener("mouseup",e=>{
+if(e.button===0){
+focused=false;
+}
+});
+
+/* SIZE SLIDER PANEL */
+
+const panel=document.createElement("div");
+
+panel.style.position="fixed";
+panel.style.left="10px";
+panel.style.top="50%";
+panel.style.transform="translateY(-50%)";
+
+panel.style.background="rgba(0,0,0,0.75)";
+panel.style.border="2px solid #00ffff";
+panel.style.boxShadow="0 0 20px #00ffff";
+
+panel.style.padding="12px";
+panel.style.fontFamily="monospace";
+panel.style.color="#00ffff";
+panel.style.zIndex="999999";
+
+panel.style.display="flex";
+panel.style.flexDirection="column";
+panel.style.alignItems="center";
+
+const label=document.createElement("div");
+label.innerText="Crosshair Size";
+
+const slider=document.createElement("input");
+
+slider.type="range";
+slider.min="20";
+slider.max="300";
+slider.value=baseSize;
+
+slider.style.writingMode="vertical-lr";
+slider.style.height="200px";
+
+slider.oninput=()=>{
+baseSize=parseInt(slider.value);
+};
+
+panel.appendChild(label);
+panel.appendChild(slider);
+
+document.body.appendChild(panel);
+
+})();
