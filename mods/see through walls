@@ -1,0 +1,30 @@
+// ==UserScript==
+// @name         esp v2
+// @namespace    http://tampermonkey.net/
+// @version      2026-03-05
+// @description  try to take over the world!
+// @author       You
+// @match        https://narrow.one/*
+// @icon         data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==
+// @grant        none
+//run-at         document-start
+// ==/UserScript==
+  Object.defineProperty(Object.prototype, 'name',{
+      get(){
+          return this._name;
+      },
+      set(v){
+          this._name=v;
+          if(v==='player'){
+              removeDepthTest(this.material);
+          }
+      }
+  });
+function removeDepthTest(material){
+    if(!material)return;
+    if(Array.isArray(material)){
+        material.forEach(mat=> removeDepthTest(mat));
+    }else{
+        material.depthTest=false;
+    }
+}
