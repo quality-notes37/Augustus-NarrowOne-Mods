@@ -117,7 +117,7 @@
       for Narrow.One.
     </p>
 
-    <a class="button" href="./tree/main/mods">
+    <href="https://github.com/YOUR-USERNAME/Augustus-NarrowOne-Mods/tree/main/mods">
       Explore all mods →
     </a>
   </header>
@@ -135,32 +135,21 @@
   </section>
 
   <section class="panel">
-    <h2>Support the project</h2>
-    <p class="muted">
-      Enjoying these modifications? You can voluntarily
-      support their continued development with Bitcoin.
-      All mods remain free.
-    </p>
+  <h2>Support the project</h2>
 
-    <div id="qrcode"></div>
+  <p class="muted">
+    Enjoying these modifications?
+    You can help support their continued development.
+    All modifications remain free.
+  </p>
 
-    <p class="address">
-      bc1q4jfpakzd68ryszyermrlmjcy4550euwsf7q80l
-    </p>
-
-    <button class="button secondary" onclick="copyAddress()">
-      Copy Bitcoin address
-    </button>
-
-    <br>
-
-    <a class="button"
-       href="bitcoin:bc1q4jfpakzd68ryszyermrlmjcy4550euwsf7q80l?message=donations">
-      Open Bitcoin wallet →
-    </a>
-
-    <p id="copyStatus" class="muted"></p>
-  </section>
+  <a class="button"
+     href="https://quality-notes37.github.io/btc-tips/"
+     target="_blank"
+     rel="noopener noreferrer">
+    Support this project →
+  </a>
+</section>
 
   <footer>
     <p>Augustus · Independent community project</p>
@@ -170,27 +159,7 @@
 
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-<script>
-  const address = "bc1q4jfpakzd68ryszyermrlmjcy4550euwsf7q80l";
-
-  new QRCode(document.getElementById("qrcode"), {
-    text: address,
-    width: 170,
-    height: 170
-  });
-
-  function copyAddress() {
-    navigator.clipboard.writeText(address).then(() => {
-      document.getElementById("copyStatus").textContent =
-        "Bitcoin address copied.";
-    }).catch(() => {
-      document.getElementById("copyStatus").textContent =
-        "Please copy the address displayed above.";
-    });
-  }
-</script>
 
 </body>
 </html>
